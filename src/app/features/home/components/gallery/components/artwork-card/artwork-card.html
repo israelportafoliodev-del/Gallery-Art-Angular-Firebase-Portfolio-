@@ -1,0 +1,36 @@
+<article 
+  class="artwork-card"
+  (click)="openArtwork()">
+
+
+  <img
+    [src]="artwork().images.thumbnail"
+    [alt]="artwork().title"
+  >
+
+
+  <div class="overlay">
+
+    <div class="info">
+
+      <h3>
+        {{ artwork().title }}
+      </h3>
+
+
+      <p>
+        {{ artwork().technique }}
+      </p>
+
+
+      <span>
+        {{ artwork().year }}
+      </span>
+
+
+    </div>
+
+  </div>
+
+
+</article>

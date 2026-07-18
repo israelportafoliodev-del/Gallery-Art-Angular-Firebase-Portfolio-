@@ -1,0 +1,124 @@
+.modal-backdrop {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(0,0,0,.75);
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+
+  padding: 20px;
+
+}
+
+
+
+.modal-content {
+
+  position: relative;
+
+  background: #111;
+
+  color: white;
+
+  max-width: 900px;
+
+  width: 90%;
+
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  display: flex;
+
+  gap: 30px;
+
+  padding: 30px;
+
+  border-radius: 10px;
+
+
+  img {
+
+    width: 50%;
+
+    object-fit: contain;
+
+  }
+
+
+}
+
+
+
+.details {
+
+  flex: 1;
+
+
+  h2 {
+
+    font-size: 2rem;
+
+    margin-bottom: 20px;
+
+  }
+
+
+  p {
+
+    line-height: 1.6;
+
+  }
+
+
+  ul {
+
+    margin-top: 20px;
+
+    padding: 0;
+
+    list-style: none;
+
+
+    li {
+
+      margin-bottom: 10px;
+
+    }
+
+  }
+
+}
+
+
+
+.close {
+
+  position: absolute;
+
+  top: 15px;
+
+  right: 20px;
+
+
+  background: transparent;
+
+  border: none;
+
+  color: white;
+
+  font-size: 2rem;
+
+  cursor: pointer;
+
+}

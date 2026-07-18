@@ -1,0 +1,49 @@
+.gallery {
+
+    padding: 120px 8%;
+
+    background: #111;
+
+    color: white;
+
+}
+
+.gallery-header {
+
+    text-align: center;
+
+    margin-bottom: 70px;
+
+}
+
+.gallery-header h2 {
+
+    font-size: 3rem;
+
+    margin-bottom: 1rem;
+
+}
+
+.gallery-header p {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #cfcfcf;
+
+}
+
+.gallery-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(300px, 1fr));
+
+
+  gap: 30px;
+
+  margin-top: 40px;
+
+}

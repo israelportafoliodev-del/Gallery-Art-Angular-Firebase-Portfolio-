@@ -1,0 +1,74 @@
+.about {
+
+    min-height: 70vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 10%;
+
+    background-color: #111;
+    color: white;
+
+}
+
+
+.about-container {
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 60px;
+
+}
+
+
+.about-text {
+
+    flex: 1;
+
+
+    h2 {
+
+        font-size: 3rem;
+        margin-bottom: 2rem;
+
+    }
+
+
+    p {
+
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+
+    }
+
+}
+
+
+.about-image {
+
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+
+
+    img {
+
+        width: 350px;
+        height: 350px;
+
+        object-fit: cover;
+
+        border-radius: 50%;
+
+        border: 3px solid white;
+
+    }
+
+}

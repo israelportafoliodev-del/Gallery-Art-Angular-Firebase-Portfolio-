@@ -1,0 +1,67 @@
+<div class="modal-backdrop"
+     (click)="closeModal()">
+
+
+  <section class="modal-content"
+           (click)="$event.stopPropagation()">
+
+
+
+    <button class="close"
+            (click)="closeModal()">
+      ×
+    </button>
+
+
+
+    <img
+      [src]="artwork().images.full"
+      [alt]="artwork().title"
+    >
+
+
+
+    <div class="details">
+
+      <h2>
+        {{ artwork().title }}
+      </h2>
+
+
+      <p>
+        {{ artwork().description }}
+      </p>
+
+
+      <ul>
+
+        <li>
+          Técnica:
+          {{ artwork().technique }}
+        </li>
+
+
+        <li>
+          Año:
+          {{ artwork().year }}
+        </li>
+
+
+        <li>
+          Dimensiones:
+          {{ artwork().dimensions.width }}
+          x
+          {{ artwork().dimensions.height }}
+          {{ artwork().dimensions.unit }}
+        </li>
+
+      </ul>
+
+
+    </div>
+
+
+  </section>
+
+
+</div>

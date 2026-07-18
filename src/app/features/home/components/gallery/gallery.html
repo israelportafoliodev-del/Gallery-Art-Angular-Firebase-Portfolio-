@@ -1,0 +1,34 @@
+<section class="gallery">
+
+  <h2>Galería</h2>
+
+  <p>
+    Una selección de obras que exploran la memoria, la emoción y la materia.
+  </p>
+
+
+  <div class="gallery-grid">
+
+    @for (artwork of artworks; track artwork.id) {
+
+      <app-artwork-card
+        [artwork]="artwork"
+        (selected)="openModal($event)">
+      </app-artwork-card>
+
+    }
+
+  </div>
+
+
+  @if(selectedArtwork){
+
+    <app-artwork-modal
+      [artwork]="selectedArtwork"
+      (close)="closeModal()">
+    </app-artwork-modal>
+
+  }
+
+
+</section>
