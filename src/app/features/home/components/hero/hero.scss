@@ -1,7 +1,9 @@
 .hero {
 
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
+    max-width: 100%;
+    overflow: hidden;
 
     display: flex;
     align-items: center;
@@ -14,7 +16,7 @@
         ),
         url('/images/hero.png');
 
-    background-size: 100% 100%;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
@@ -36,8 +38,7 @@
 
 
     h1 {
-        font-size: 5rem;
-        margin-bottom: 1rem;
+    font-size: 5rem;
     }
 
 
@@ -59,6 +60,52 @@
         padding: 12px 35px;
         border: none;
         cursor: pointer;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+
+    .hero{
+
+        padding: 0 25px;
+
+    }
+
+
+    .hero-content{
+
+
+        h1{
+
+            font-size:3rem;
+
+        }
+
+
+        h2{
+
+            font-size:1.4rem;
+
+        }
+
+
+        p{
+
+            font-size:1rem;
+
+            line-height:1.6;
+
+        }
+
+
+        button{
+
+            padding:12px 30px;
+
+        }
 
     }
 

@@ -4,22 +4,57 @@
         Gallery Art
     </div>
 
-    <nav>
+
+    <button 
+        class="menu-toggle"
+        (click)="toggleMenu()">
+
+        ☰
+
+    </button>
+
+
+    <nav [class.active]="menuOpen">
 
         <ul>
 
-            <li><a href="#">Inicio</a></li>
+            <li>
+    <a href="#inicio">
+        Inicio
+    </a>
+</li>
 
-            <li><a href="#">Galería</a></li>
 
-            <li><a href="#">Obras</a></li>
+            <li>
+                <a href="#galeria">
+                    Galería
+                </a>
+            </li>
 
-            <li><a href="#">Sobre mí</a></li>
 
-            <li><a href="#">Contacto</a></li>
+            <li>
+                <a href="#galeria">
+                    Obras
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#sobre-mi">
+                    Sobre mí
+                </a>
+            </li>
+
+
+            <li>
+                <a href="#contacto">
+                    Contacto
+                </a>
+            </li>
 
         </ul>
 
     </nav>
+
 
 </header>
