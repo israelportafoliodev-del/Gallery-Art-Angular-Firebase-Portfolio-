@@ -1,35 +1,40 @@
 # Gallery Art
 
-Gallery Art is an Angular and Firebase project with a public artwork gallery and a private admin dashboard. Visitors can browse available and sold pieces, while authorized admins manage artwork listings. The dashboard uses two-factor authentication, and artwork images are served based on visibility.
+Gallery Art is an Angular and Firebase project with a public artwork gallery and a private administration app. Visitors can browse available and sold pieces. Authorized administrators manage listings through a separate Angular app that shares the same Firebase backend.
 
-El portafolio público y el panel de administración son dos aplicaciones Angular independientes que usan el mismo backend de Firebase.
+## Public gallery
 
-## Galería pública
+The [live gallery](https://gallery-art-86aa2.web.app) runs on Firebase Hosting, which manages HTTPS. The gallery displays artworks marked available or sold. Its image endpoint checks that an artwork is still public before serving its image.
 
-La galería se publica en https://gallery-art-86aa2.web.app. Firebase Hosting administra el certificado HTTPS. El sitio carga solamente las obras disponibles y vendidas. Su endpoint de imágenes comprueba si la obra sigue siendo pública antes de entregar el archivo.
+To install dependencies and build the gallery:
 
 ```sh
 npm ci
 npm ci --prefix functions
 npm run build
+```
+
+Maintainers can deploy the gallery and Firebase resources with:
+
+```sh
 firebase deploy --project gallery-art-86aa2 --only firestore:rules,storage,functions,hosting
 ```
 
-Hosting toma los archivos únicamente de `dist/gallery-art/browser`. La compilación administrativa tiene su propio directorio, `dist/gallery-admin/browser`.
+Firebase Hosting publishes `dist/gallery-art/browser`. The admin build has a separate output directory at `dist/gallery-admin/browser`.
 
-## Panel privado
+## Private administration app
 
 ```sh
 npm run start:admin:production
 ```
 
-Abre `http://127.0.0.1:4300` en este equipo. El servidor escucha en la interfaz local y usa Firebase de producción. Para entrar, la cuenta de Google debe tener el correo autorizado y verificado, el rol `admin` y un segundo factor TOTP. Si es el primer acceso, el panel guía el registro del autenticador y pide volver a iniciar sesión con un código nuevo.
+Open `http://127.0.0.1:4300`. The development server listens on the local interface and this configuration connects to production Firebase. Sign-in requires an authorized Google account with a verified email, the `admin` role, and a TOTP second factor. On first sign-in, the app guides the administrator through enrolling an authenticator and signing in again with a new code.
 
-Las reglas de Firestore y Storage verifican esos requisitos en cada operación administrativa. El archivo `cors.json` configura los orígenes locales usados por el panel al leer imágenes de Storage. No se debe publicar el directorio administrativo.
+Firestore and Storage rules enforce these requirements on administrative operations. The `cors.json` file defines the local origins the admin app uses to read images from Storage. Keep the admin build out of Firebase Hosting.
 
-## Desarrollo y pruebas
+## Development and tests
 
-En una terminal, inicia los emuladores. En otra, usa `npm start` para la galería en desarrollo. La configuración de desarrollo usa el proyecto de demostración.
+Start the Firebase emulators in one terminal. In another, use `npm start` to run the gallery against the demo project.
 
 ```sh
 firebase emulators:start --project demo-gallery-art --only auth,firestore,storage,functions
@@ -37,7 +42,7 @@ npm test -- --watch=false
 npm run build:admin
 ```
 
-La prueba de reglas inicia sus propios emuladores. Detén la instancia de desarrollo antes de ejecutarla. Comprueba el acceso público y prueba la denegación administrativa sin el correo autorizado o sin TOTP mediante identidades de prueba.
+Stop the development emulators before running the rules tests, which start their own emulator instances. These tests use synthetic identities to verify public access and confirm that administrative access is denied without an authorized email or TOTP.
 
 ```sh
 npm run test:rules
