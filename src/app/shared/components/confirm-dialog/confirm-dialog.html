@@ -1,0 +1,44 @@
+@if(confirm.state().visible){
+
+<div
+  class="overlay"
+  role="dialog"
+  aria-modal="true"
+>
+
+  <div class="dialog">
+
+    <h2>
+      {{confirm.state().title}}
+    </h2>
+
+    <p>
+      {{confirm.state().message}}
+    </p>
+
+    <div class="buttons">
+
+      <button
+      class="cancel"
+      (click)="confirm.cancel()">
+
+        {{confirm.state().cancelText}}
+
+      </button>
+
+
+      <button
+      class="accept"
+      (click)="confirm.accept()">
+
+        {{confirm.state().confirmText}}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+}

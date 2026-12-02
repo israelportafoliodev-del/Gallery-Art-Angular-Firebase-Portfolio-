@@ -1,0 +1,263 @@
+<section class="dashboard">
+
+
+  <header class="dashboard-header">
+
+    <div>
+
+      <h1>
+        Panel de Administración
+      </h1>
+
+      <p>
+        Bienvenido, Israel
+      </p>
+
+      <span>
+        {{ currentDate | date:'fullDate' }}
+      </span>
+
+    </div>
+
+  </header>
+
+
+
+  <section class="stats">
+
+
+    <article class="stat-card">
+
+      <span>
+        Total de obras
+      </span>
+
+      <strong>
+        {{ totalWorks }}
+      </strong>
+
+    </article>
+
+
+
+    <article class="stat-card">
+
+      <span>
+        Destacadas
+      </span>
+
+      <strong>
+        {{ featuredWorks }}
+      </strong>
+
+    </article>
+
+
+
+    <article class="stat-card">
+
+      <span>
+        Categorías
+      </span>
+
+      <strong>
+        {{ totalCategories }}
+      </strong>
+
+    </article>
+
+
+
+    <article class="stat-card">
+
+      <span>
+        Vendidas
+      </span>
+
+      <strong>
+        {{ soldWorks }}
+      </strong>
+
+    </article>
+
+
+  </section>
+
+
+
+
+  <section class="recent">
+
+
+    <div class="section-title">
+
+      <h2>
+        Últimas obras
+      </h2>
+
+    </div>
+
+
+
+    <div class="recent-grid">
+
+
+      @for (artwork of latestWorks; track artwork.id) {
+
+
+        <article class="recent-card">
+
+
+          <img
+            [appArtworkImage]="artwork.images.thumbnail"
+            [alt]="artwork.title"
+            loading="lazy"
+            decoding="async"
+            width="300"
+            height="300"
+            (error)="imageError($event)"
+          >
+
+
+
+          <div>
+
+
+            <h3>
+              {{ artwork.title }}
+            </h3>
+
+
+            <p>
+              {{ artwork.technique }}
+            </p>
+
+
+            <span>
+              {{ artwork.year }}
+            </span>
+
+
+          </div>
+
+
+        </article>
+
+
+      }
+
+
+    </div>
+
+
+  </section>
+
+
+
+
+  <section class="featured-section">
+
+
+    <div class="section-title">
+
+      <h2>
+        ⭐ Obras destacadas
+      </h2>
+
+    </div>
+
+
+
+    <div class="featured-grid">
+
+
+      @for (artwork of featuredArtworks; track artwork.id) {
+
+
+        <article class="featured-card">
+
+
+          <img
+            [appArtworkImage]="artwork.images.thumbnail"
+            [alt]="artwork.title"
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="400"
+            (error)="imageError($event)"
+          >
+
+
+
+          <div class="featured-info">
+
+
+            <h3>
+              {{ artwork.title }}
+            </h3>
+
+
+            <p>
+              {{ artwork.technique }}
+            </p>
+
+
+            <span>
+              {{ artwork.year }}
+            </span>
+
+
+          </div>
+
+
+        </article>
+
+
+      }
+
+
+    </div>
+
+
+  </section>
+
+
+
+
+  <section class="quick-actions">
+
+
+    <h2>
+      Acciones rápidas
+    </h2>
+
+
+
+    <div>
+
+
+      <a
+        routerLink="/admin/works/new">
+
+        Nueva obra
+
+      </a>
+
+
+
+      <a
+        routerLink="/admin/works">
+
+        Administrar obras
+
+      </a>
+
+
+    </div>
+
+
+  </section>
+
+
+
+</section>

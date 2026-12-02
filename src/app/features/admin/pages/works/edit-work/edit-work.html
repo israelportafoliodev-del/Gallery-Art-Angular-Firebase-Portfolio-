@@ -1,0 +1,366 @@
+<section class="edit-work">
+
+  <header class="edit-header">
+
+    <div>
+
+      <h1>
+        Editar obra
+      </h1>
+
+      <p>
+        Actualiza la información de la obra.
+      </p>
+
+    </div>
+
+  </header>
+
+
+  @if (artwork) {
+
+    <form
+      #form="ngForm"
+      (ngSubmit)="saveChanges()"
+    >
+
+      <!-- TÍTULO -->
+
+      <div class="field">
+
+        <label for="title">
+          Título
+        </label>
+
+        <input
+          id="title"
+          type="text"
+          [(ngModel)]="artwork.title"
+          name="title"
+          placeholder="Nombre de la obra"
+          required
+        >
+
+      </div>
+
+
+      <!-- DESCRIPCIÓN -->
+
+      <div class="field">
+
+        <label for="description">
+          Descripción
+        </label>
+
+        <textarea
+          id="description"
+          [(ngModel)]="artwork.description"
+          name="description"
+          placeholder="Descripción de la obra"
+          rows="5"
+          required
+        ></textarea>
+
+      </div>
+
+
+      <!-- CATEGORÍA -->
+
+      <div class="field">
+
+        <label for="category">
+          Categoría
+        </label>
+
+        <select
+          id="category"
+          [(ngModel)]="artwork.category"
+          name="category"
+          required
+        >
+
+          <option value="painting">
+            Pintura
+          </option>
+
+          <option value="drawing">
+            Dibujo
+          </option>
+
+          <option value="sculpture">
+            Escultura
+          </option>
+
+          <option value="photography">
+            Fotografía
+          </option>
+
+          <option value="digital">
+            Arte digital
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- TÉCNICA -->
+
+      <div class="field">
+
+        <label for="technique">
+          Técnica
+        </label>
+
+        <input
+          id="technique"
+          type="text"
+          [(ngModel)]="artwork.technique"
+          name="technique"
+          placeholder="Ej: Óleo sobre lienzo"
+          required
+        >
+
+      </div>
+
+
+      <!-- AÑO -->
+
+      <div class="field">
+
+        <label for="year">
+          Año
+        </label>
+
+        <input
+          id="year"
+          type="number"
+          [(ngModel)]="artwork.year"
+          name="year"
+          required
+        >
+
+      </div>
+
+
+      <!-- DIMENSIONES -->
+
+      <div class="dimensions">
+
+        <div class="field">
+
+          <label for="width">
+            Ancho
+          </label>
+
+          <input
+            id="width"
+            type="number"
+            [(ngModel)]="artwork.dimensions.width"
+            name="width"
+            min="0"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="height">
+            Alto
+          </label>
+
+          <input
+            id="height"
+            type="number"
+            [(ngModel)]="artwork.dimensions.height"
+            name="height"
+            min="0"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="unit">
+            Unidad
+          </label>
+
+          <select
+            id="unit"
+            [(ngModel)]="artwork.dimensions.unit"
+            name="unit"
+            required
+          >
+
+            <option value="cm">
+              Centímetros
+            </option>
+
+            <option value="mm">
+              Milímetros
+            </option>
+
+            <option value="px">
+              Píxeles
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- ESTADO -->
+
+      <div class="field">
+
+        <label for="status">
+          Estado
+        </label>
+
+        <select
+          id="status"
+          [(ngModel)]="artwork.status"
+          name="status"
+          required
+        >
+
+          <option value="available">
+            Disponible
+          </option>
+
+          <option value="sold">
+            Vendida
+          </option>
+
+          <option value="private">
+            Privada
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- DESTACADA -->
+
+      <div class="featured-field">
+
+        <label>
+
+          <input
+            type="checkbox"
+            [(ngModel)]="artwork.featured"
+            name="featured"
+          >
+
+          <span>
+            Marcar como obra destacada
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <!-- IMAGEN -->
+
+      <div class="field">
+
+        <label for="image">
+          Cambiar imagen
+        </label>
+
+        <input
+          id="image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          (change)="onFileSelected($event)"
+        >
+
+      </div>
+
+
+      <!-- PREVIEW -->
+
+      <div class="preview">
+
+        @if (imagePreview) {
+
+          <h3>
+            Nueva imagen
+          </h3>
+
+          <img
+            [src]="imagePreview"
+            alt="Vista previa de la nueva imagen"
+            loading="lazy"
+            decoding="async"
+          >
+
+        } @else {
+
+          <h3>
+            Imagen actual
+          </h3>
+
+          <img
+            [appArtworkImage]="artwork.images.thumbnail"
+            [alt]="artwork.title"
+            loading="lazy"
+            decoding="async"
+            (error)="imageError($event)"
+          >
+
+        }
+
+      </div>
+
+
+      <!-- BOTONES -->
+
+      <div class="buttons">
+
+        <button
+          type="submit"
+          [disabled]="!form.valid"
+        >
+
+          Guardar cambios
+
+        </button>
+
+
+        <button
+          type="button"
+          routerLink="/admin/works"
+        >
+
+          Cancelar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  } @else if (loadError) {
+    <p role="alert">No se pudo cargar la obra. <a routerLink="/admin/works">Volver a obras</a></p>
+  } @else {
+
+    <div class="loading">
+
+      <p>
+        Cargando obra...
+      </p>
+
+    </div>
+
+  }
+
+</section>

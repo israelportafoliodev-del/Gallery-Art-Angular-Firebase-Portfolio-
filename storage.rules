@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && 'admin' in request.auth.token && request.auth.token.admin == true
+        && 'email' in request.auth.token && request.auth.token.email == 'israel.portafolio.dev@gmail.com'
+        && 'email_verified' in request.auth.token && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && 'sign_in_second_factor' in request.auth.token.firebase
+        && request.auth.token.firebase.sign_in_second_factor == 'totp';
+    }
+
+    match /artworks/{id}/{filename} {
+      allow get, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    match /images/gallery/{filename} {
+      allow get, delete: if isAdmin();
+    }
+  }
+}

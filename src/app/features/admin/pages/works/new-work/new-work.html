@@ -1,0 +1,225 @@
+<section class="new-work">
+
+  <h1>
+    Nueva obra
+  </h1>
+
+
+  <form
+    #form="ngForm"
+    (ngSubmit)="saveWork()">
+
+
+    <label for="title">
+      Título
+    </label>
+
+    <input
+      id="title"
+      type="text"
+      [(ngModel)]="artwork.title"
+      name="title"
+      placeholder="Nombre de la obra"
+      required
+    >
+
+
+    <label for="description">
+      Descripción
+    </label>
+
+    <textarea
+      id="description"
+      [(ngModel)]="artwork.description"
+      name="description"
+      placeholder="Descripción de la obra"
+      required>
+    </textarea>
+
+
+    <label for="category">
+      Categoría
+    </label>
+
+    <select
+      id="category"
+      [(ngModel)]="artwork.category"
+      name="category"
+      required>
+
+      <option value="painting">
+        Pintura
+      </option>
+
+      <option value="drawing">
+        Dibujo
+      </option>
+
+      <option value="sculpture">
+        Escultura
+      </option>
+
+      <option value="photography">
+        Fotografía
+      </option>
+
+      <option value="digital">
+        Arte digital
+      </option>
+
+    </select>
+
+
+    <label for="technique">
+      Técnica
+    </label>
+
+    <input
+      id="technique"
+      type="text"
+      [(ngModel)]="artwork.technique"
+      name="technique"
+      placeholder="Ej: Óleo sobre lienzo"
+      required
+    >
+
+
+    <label for="year">
+      Año
+    </label>
+
+    <input
+      id="year"
+      type="number"
+      [(ngModel)]="artwork.year"
+      name="year"
+      min="1"
+      required
+    >
+
+
+    <div class="dimensions">
+
+      <div>
+
+        <label for="width">
+          Ancho
+        </label>
+
+        <input
+          id="width"
+          type="number"
+          [(ngModel)]="artwork.dimensions.width"
+          name="width"
+          min="1"
+          required
+        >
+
+      </div>
+
+
+      <div>
+
+        <label for="height">
+          Alto
+        </label>
+
+        <input
+          id="height"
+          type="number"
+          [(ngModel)]="artwork.dimensions.height"
+          name="height"
+          min="1"
+          required
+        >
+
+      </div>
+
+
+      <div>
+
+        <label for="unit">
+          Unidad
+        </label>
+
+        <select
+          id="unit"
+          [(ngModel)]="artwork.dimensions.unit"
+          name="unit">
+
+          <option value="cm">
+            Centímetros
+          </option>
+
+          <option value="mm">
+            Milímetros
+          </option>
+
+          <option value="px">
+            Píxeles
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <label for="image">
+      Imagen de la obra
+    </label>
+
+    <input
+      id="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      (change)="onFileSelected($event)"
+      required
+    >
+
+
+    @if(imagePreview){
+
+      <div class="preview">
+
+        <h3>
+          Vista previa
+        </h3>
+
+        <img
+          [src]="imagePreview"
+          alt="Vista previa de la obra"
+          loading="lazy"
+          decoding="async"
+        >
+
+      </div>
+
+    }
+
+
+    <div class="buttons">
+
+      <button
+        type="submit"
+        [disabled]="!form.valid || !imagePreview">
+
+        Guardar obra
+
+      </button>
+
+
+      <button
+        type="button"
+        routerLink="/admin/works">
+
+        Cancelar
+
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

@@ -1,32 +1,28 @@
-* {
-    box-sizing: border-box;
-}
+@use './styles/variables';
+@use './styles/buttons';
+@use './styles/typography';
+@use './styles/animations';
+@use './styles/utilities';
+
 
 html {
     scroll-behavior: smooth;
 }
 
-body {
-    margin: 0;
-}
 
-.reveal {
-
-    opacity:0;
-
-    transform:translateY(40px);
-
-    transition:
-        opacity .8s ease,
-        transform .8s ease;
-
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
 }
 
 
-.reveal.active {
+html,
+body{
 
-    opacity:1;
+    margin:0;
+    padding:0;
 
-    transform:translateY(0);
+    overflow-x:hidden;
 
 }

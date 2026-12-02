@@ -1,0 +1,27 @@
+@if (notification.state(); as state) {
+
+  @if (state.visible) {
+
+    <div
+      class="notification"
+      [class.error]="state.type === 'error'"
+      role="alert"
+    >
+
+      <div class="icon">
+
+        {{ state.type === 'success' ? '✓' : '!' }}
+
+      </div>
+
+      <span>
+
+        {{ state.message }}
+
+      </span>
+
+    </div>
+
+  }
+
+}

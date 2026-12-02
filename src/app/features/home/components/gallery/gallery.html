@@ -1,34 +1,282 @@
-<section id="galeria" class="gallery">
-
-  <h2>Galería</h2>
-
-  <p>
-    Una selección de obras que exploran la memoria, la emoción y la materia.
-  </p>
+<section class="gallery">
 
 
-  <div class="gallery-grid">
+    <div class="gallery-header">
 
-    @for (artwork of artworks; track artwork.id) {
 
-      <app-artwork-card
-        [artwork]="artwork"
-        (selected)="openModal($event)">
-      </app-artwork-card>
+        <h2>
+            Mis obras
+        </h2>
+
+
+        <p>
+            Una selección de trabajos donde exploro
+            pintura, dibujo, fotografía y escultura.
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <div class="gallery-filters">
+
+
+        <div class="gallery-search">
+
+
+            <input
+
+                type="text"
+
+                placeholder="🔍 Buscar obras..."
+
+                aria-label="Buscar obras"
+
+                autocomplete="off"
+
+                (input)="search($event)">
+
+
+        </div>
+
+
+
+
+
+        <div class="gallery-categories">
+
+
+
+            <button
+                type="button"
+                (click)="toggleWorksView()">
+
+                @if (showAllWorks) {
+
+                    Destacadas
+
+                } @else {
+
+                    Todas
+
+                }
+
+                </button>
+
+
+
+
+            <button
+
+                [class.active]="selectedCategory === 'painting'"
+
+                (click)="filterBy('painting')">
+
+
+                Pintura
+
+
+            </button>
+
+
+
+
+
+
+            <button
+
+                [class.active]="selectedCategory === 'drawing'"
+
+                (click)="filterBy('drawing')">
+
+
+                Dibujo
+
+
+            </button>
+
+
+
+
+
+
+            <button
+
+                [class.active]="selectedCategory === 'sculpture'"
+
+                (click)="filterBy('sculpture')">
+
+
+                Escultura
+
+
+            </button>
+
+
+
+
+
+
+            <button
+
+                [class.active]="selectedCategory === 'photography'"
+
+                (click)="filterBy('photography')">
+
+
+                Fotografía
+
+
+            </button>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    @if (loadError) {
+        <div role="alert" class="empty">
+            <p>No se pudo cargar la galería.</p>
+            <button type="button" (click)="loadArtworks()">Reintentar</button>
+        </div>
+    } @else if (loading) {
+
+
+        <div class="loading">
+
+
+            Cargando obras...
+
+
+        </div>
+
+
+
+    }@else{
+
+
+
+        <p class="gallery-count">
+
+
+            {{ filteredArtworks.length }}
+
+            obras encontradas
+
+
+        </p>
+
+
+
+
+
+
+        @if(filteredArtworks.length){
+
+
+
+            <div class="gallery-grid">
+
+
+
+
+
+                @for (artwork of filteredArtworks; track artwork.id) {
+
+
+
+                    <app-artwork-card
+
+
+                        [artwork]="artwork"
+
+
+                        (selected)="openArtwork($event)">
+
+
+
+                    </app-artwork-card>
+
+
+
+
+                }
+
+
+
+            </div>
+
+
+
+
+
+        }@else{
+
+
+
+            <div class="empty-state">
+
+
+                No se encontraron obras.
+
+
+            </div>
+
+
+
+
+        }
+
+
+
+
 
     }
 
-  </div>
-
-
-  @if(selectedArtwork){
-
-    <app-artwork-modal
-      [artwork]="selectedArtwork"
-      (close)="closeModal()">
-    </app-artwork-modal>
-
-  }
 
 
 </section>
+
+
+
+
+
+
+
+@if (selectedArtwork) {
+
+
+
+    <app-artwork-modal
+
+
+        [artwork]="selectedArtwork"
+
+
+        (closed)="closeModal()"
+
+
+        (next)="nextArtwork()"
+
+
+        (previous)="previousArtwork()">
+
+
+
+    </app-artwork-modal>
+
+
+
+}

@@ -11,9 +11,15 @@
 </section>
 
 
-<section id="galeria">
-    <app-gallery></app-gallery>
-</section>
+<div id="galeria" #galleryAnchor>
+    @defer (on viewport(galleryAnchor)) {
+        <app-gallery></app-gallery>
+    } @placeholder {
+        <p role="status">Cargando galería…</p>
+    } @error {
+        <p role="alert">No se pudo abrir la galería. Recarga la página para reintentar.</p>
+    }
+</div>
 
 
 <section id="contacto">

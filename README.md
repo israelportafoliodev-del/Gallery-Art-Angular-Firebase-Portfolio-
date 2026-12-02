@@ -1,59 +1,42 @@
-# GalleryArt
+# Gallery Art
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+El portafolio público y el panel de administración son dos aplicaciones Angular independientes que usan el mismo backend de Firebase.
 
-## Development server
+## Galería pública
 
-To start a local development server, run:
+La galería se publica en https://gallery-art-86aa2.web.app. Firebase Hosting administra el certificado HTTPS. El sitio carga solamente las obras disponibles y vendidas. Su endpoint de imágenes comprueba si la obra sigue siendo pública antes de entregar el archivo.
 
-```bash
-ng serve
+```sh
+npm ci
+npm ci --prefix functions
+npm run build
+firebase deploy --project gallery-art-86aa2 --only firestore:rules,storage,functions,hosting
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Hosting toma los archivos únicamente de `dist/gallery-art/browser`. La compilación administrativa tiene su propio directorio, `dist/gallery-admin/browser`.
 
-## Code scaffolding
+## Panel privado
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm run start:admin:production
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://127.0.0.1:4300` en este equipo. El servidor escucha en la interfaz local y usa Firebase de producción. Para entrar, la cuenta de Google debe tener el correo autorizado y verificado, el rol `admin` y un segundo factor TOTP. Si es el primer acceso, el panel guía el registro del autenticador y pide volver a iniciar sesión con un código nuevo.
 
-```bash
-ng generate --help
+Las reglas de Firestore y Storage verifican esos requisitos en cada operación administrativa. El archivo `cors.json` configura los orígenes locales usados por el panel al leer imágenes de Storage. No se debe publicar el directorio administrativo.
+
+## Desarrollo y pruebas
+
+En una terminal, inicia los emuladores. En otra, usa `npm start` para la galería en desarrollo. La configuración de desarrollo usa el proyecto de demostración.
+
+```sh
+firebase emulators:start --project demo-gallery-art --only auth,firestore,storage,functions
+npm test -- --watch=false
+npm run build:admin
 ```
 
-## Building
+La prueba de reglas inicia sus propios emuladores. Detén la instancia de desarrollo antes de ejecutarla. Comprueba el acceso público y prueba la denegación administrativa sin el correo autorizado o sin TOTP mediante identidades de prueba.
 
-To build the project run:
-
-```bash
-ng build
+```sh
+npm run test:rules
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,28 @@
+<section class="login">
+  <div class="login-card">
+    <h1>Administración · Gallery Art</h1>
+
+    @if (notice()) { <p role="status">{{ notice() }}</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+
+    @if (step() === 'login') {
+      <button type="button" [disabled]="loading()" (click)="login()">
+        {{ loading() ? 'Abriendo Google…' : 'Continuar con Google' }}
+      </button>
+    } @else {
+      @if (step() === 'enroll') {
+        <p>En tu app de autenticación, agrega una cuenta basada en tiempo y pega esta clave.</p>
+        <p><code>{{ secret() }}</code></p>
+      }
+      <form (ngSubmit)="verify()">
+        <div class="field">
+          <label for="code">Código del autenticador</label>
+          <input id="code" name="code" [(ngModel)]="code" inputmode="numeric"
+            autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        </div>
+        <button type="submit" [disabled]="loading()">Verificar código</button>
+        <button type="button" [disabled]="loading()" (click)="cancel()">Cancelar</button>
+      </form>
+    }
+  </div>
+</section>

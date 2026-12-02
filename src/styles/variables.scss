@@ -1,0 +1,53 @@
+:root {
+
+    /* Colores principales */
+
+    --color-background: #111111;
+
+    --color-surface: #1A1A1A;
+
+    --color-text: #FFFFFF;
+
+    --color-text-secondary: #CFCFCF;
+
+
+    /* Color identidad artística */
+
+    --color-primary: #C8A96A;
+
+    --color-primary-hover: #E2C48B;
+
+
+
+    /* Bordes y sombras */
+
+    --border-radius: 10px;
+
+    --border-radius-large: 18px;
+
+    --shadow:
+        0 20px 40px rgba(0,0,0,.35);
+
+    --shadow-hover:
+        0 30px 60px rgba(0,0,0,.55);
+
+
+
+    /* Animaciones */
+
+    --transition:
+        .35s ease;
+
+
+    --transition-fast:
+        .2s ease;
+
+
+
+    /* Layout */
+
+    --container-width:
+        1200px;
+
+
+}

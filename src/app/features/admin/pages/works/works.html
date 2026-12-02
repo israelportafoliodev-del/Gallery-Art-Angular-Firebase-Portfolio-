@@ -1,0 +1,290 @@
+<section class="works-admin">
+
+  <header class="header">
+
+    <div>
+
+      <h1>
+        Obras
+      </h1>
+
+      <p>
+        Administra tu colección artística
+      </p>
+
+    </div>
+
+
+    <a
+      class="new-work"
+      routerLink="/admin/works/new">
+
+      + Nueva obra
+
+    </a>
+
+  </header>
+
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      placeholder="Buscar obra..."
+      aria-label="Buscar obra"
+      [(ngModel)]="searchTerm"
+      (input)="searchWorks()"
+    >
+
+  </div>
+
+
+  @if (filteredWorks.length) {
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th scope="col">
+              Imagen
+            </th>
+
+            <th scope="col">
+              Nombre
+            </th>
+
+            <th scope="col">
+              Categoría
+            </th>
+
+            <th scope="col">
+              Técnica
+            </th>
+
+            <th scope="col">
+              Año
+            </th>
+
+            <th scope="col">
+              Destacada
+            </th>
+
+            <th scope="col">
+              Estado
+            </th>
+
+            <th scope="col">
+              Acciones
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            artwork of filteredWorks;
+            track artwork.id
+          ) {
+
+            <tr>
+
+              <td>
+
+                <img
+                  [appArtworkImage]="artwork.images?.thumbnail"
+                  [alt]="artwork.title"
+                  loading="lazy"
+                  decoding="async"
+                  width="80"
+                  height="80"
+                  (error)="imageError($event)"
+                >
+
+              </td>
+
+
+              <td>
+
+                <strong>
+                  {{ artwork.title }}
+                </strong>
+
+              </td>
+
+
+              <td>
+
+                {{ artwork.category }}
+
+              </td>
+
+
+              <td>
+
+                {{ artwork.technique }}
+
+              </td>
+
+
+              <td>
+
+                {{ artwork.year }}
+
+              </td>
+
+
+              <td>
+
+                <button
+                  type="button"
+                  class="featured-btn"
+                  [disabled]="!!artwork.deletionPending"
+                  [class.active]="artwork.featured"
+                  [attr.aria-label]="
+                    artwork.featured
+                      ? 'Quitar de destacadas'
+                      : 'Marcar como destacada'
+                  "
+                  (click)="toggleFeatured(artwork)"
+                >
+
+                  @if (artwork.featured) {
+
+                    ⭐
+
+                  } @else {
+
+                    ☆
+
+                  }
+
+                </button>
+
+              </td>
+
+
+              <td>
+
+                <select
+                  class="status-select"
+                  [disabled]="!!artwork.deletionPending"
+                  [value]="artwork.status"
+                  [attr.aria-label]="'Estado de ' + artwork.title"
+                  (change)="changeStatus(artwork, $event)"
+                >
+
+                  <option value="available">
+                    Disponible
+                  </option>
+
+                  <option value="sold">
+                    Vendida
+                  </option>
+
+                  <option value="private">
+                    Privada
+                  </option>
+
+                </select>
+
+              </td>
+
+
+              <td>
+
+                <div class="actions">
+
+                  <button
+                    type="button"
+                    class="edit"
+                    [disabled]="!!artwork.deletionPending"
+                    [routerLink]="[
+                      '/admin/works/edit',
+                      artwork.id
+                    ]"
+                  >
+
+                    Editar
+
+                  </button>
+
+
+                  <button
+                    type="button"
+                    class="delete"
+                    (click)="deleteArtwork(artwork.id)"
+                  >
+                    {{ artwork.deletionPending ? 'Reintentar borrado' : 'Eliminar' }}
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+  } @else if (searchTerm.trim()) {
+
+    <section class="empty-state">
+
+      <h2>
+        No se encontraron obras
+      </h2>
+
+      <p>
+        No hay resultados para "{{ searchTerm }}".
+      </p>
+
+      <button
+        type="button"
+        (click)="searchTerm = ''; searchWorks()"
+      >
+
+        Limpiar búsqueda
+
+      </button>
+
+    </section>
+
+
+  } @else {
+
+    <section class="empty-state">
+
+      <h2>
+        No hay obras registradas
+      </h2>
+
+      <p>
+        Cuando agregues una obra aparecerá aquí.
+      </p>
+
+      <a
+        routerLink="/admin/works/new"
+      >
+
+        Agregar primera obra
+
+      </a>
+
+    </section>
+
+  }
+
+</section>

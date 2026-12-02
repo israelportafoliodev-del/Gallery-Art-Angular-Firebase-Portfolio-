@@ -1,69 +1,176 @@
-<div class="modal-backdrop"
-     (click)="closeModal()">
+<div class="modal-backdrop" (click)="closeModal()">
 
 
-  <section class="modal-content"
-           (click)="$event.stopPropagation()">
-
-
-
-    <button 
-    class="close"
-    arial-label="Cerrar"
-    (click)="closeModal()"
-    ></button>
+    <section
+        class="modal-content"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="artwork().title"
+        (click)="$event.stopPropagation()">
 
 
 
+        <button
+            type="button"
+            class="close"
+            aria-label="Cerrar obra"
+            (click)="closeModal()">
 
-    <img
-      [src]="artwork().images.full"
-      [alt]="artwork().title"
-    >
+            ×
 
-
-
-    <div class="details">
-
-      <h2>
-        {{ artwork().title }}
-      </h2>
+        </button>
 
 
-      <p>
-        {{ artwork().description }}
-      </p>
 
 
-      <ul>
-
-        <li>
-          Técnica:
-          {{ artwork().technique }}
-        </li>
+        <div class="modal-body">
 
 
-        <li>
-          Año:
-          {{ artwork().year }}
-        </li>
+            <div class="image-container">
 
 
-        <li>
-          Dimensiones:
-          {{ artwork().dimensions.width }}
-          x
-          {{ artwork().dimensions.height }}
-          {{ artwork().dimensions.unit }}
-        </li>
+                <img
 
-      </ul>
+                    [appPublicArtworkImage]="artwork().images.full"
+
+                    [alt]="artwork().title"
+
+                    loading="eager"
+
+                    decoding="async"
+
+                    fetchpriority="high"
+
+                    width="900"
+
+                    height="900"
+
+                    (error)="onImageError($event)">
 
 
-    </div>
+            </div>
 
 
-  </section>
+
+
+
+            <div class="details">
+
+
+                <h2>
+                    {{ artwork().title }}
+                </h2>
+
+
+
+
+                <p class="description">
+
+                    {{ artwork().description }}
+
+                </p>
+
+
+
+
+                <div class="metadata">
+
+
+                    <span>
+
+                        <strong>
+                            Técnica
+                        </strong>
+
+                        <span>
+                            {{ artwork().technique }}
+                        </span>
+
+                    </span>
+
+
+
+
+                    <span>
+
+                        <strong>
+                            Año
+                        </strong>
+
+                        <span>
+                            {{ artwork().year }}
+                        </span>
+
+                    </span>
+
+
+
+
+                    <span>
+
+                        <strong>
+                            Dimensiones
+                        </strong>
+
+
+                        <span>
+
+                            {{ artwork().dimensions?.width }}
+
+                            ×
+
+                            {{ artwork().dimensions?.height }}
+
+                            {{ artwork().dimensions?.unit }}
+
+                        </span>
+
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="navigation">
+
+
+            <button
+                type="button"
+                class="nav-button"
+                (click)="previous.emit()">
+
+                ← Obra anterior
+
+            </button>
+
+
+
+
+            <button
+                type="button"
+                class="nav-button"
+                (click)="next.emit()">
+
+                Obra siguiente →
+
+            </button>
+
+
+        </div>
+
+
+
+    </section>
 
 
 </div>

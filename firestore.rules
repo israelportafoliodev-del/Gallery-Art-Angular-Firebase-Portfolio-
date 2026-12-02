@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.get('admin', false) == true
+        && request.auth.token.get('email', '') == 'israel.portafolio.dev@gmail.com'
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.firebase.get('sign_in_provider', '') == 'google.com'
+        && request.auth.token.firebase.get('sign_in_second_factor', '') == 'totp';
+    }
+
+    function usesPrivateImagePaths(data, id) {
+      return data.images is map
+        && data.images.thumbnail.matches("artworks/" + id + "/[^/]+")
+        && data.images.full.matches("artworks/" + id + "/[^/]+");
+    }
+
+    match /artworks/{id} {
+      allow get, list: if isAdmin() || resource.data.status in ['available', 'sold'];
+      allow create: if isAdmin()
+        && request.resource.data.status in ['available', 'sold', 'private']
+        && !request.resource.data.get('deletionPending', false)
+        && (request.resource.data.status != 'private' || usesPrivateImagePaths(request.resource.data, id));
+      allow update: if isAdmin()
+        && !resource.data.get('deletionPending', false)
+        && request.resource.data.status in ['available', 'sold', 'private']
+        && (request.resource.data.get('deletionPending', false)
+            ? (request.resource.data.status == 'private'
+                && request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['status', 'deletionPending', 'updatedAt']))
+            : (request.resource.data.status != 'private' || usesPrivateImagePaths(request.resource.data, id)));
+      allow delete: if isAdmin() && resource.data.get('deletionPending', false);
+    }
+  }
+}

@@ -8,6 +8,12 @@
 
 # Node
 /node_modules
+/functions/node_modules
+/.firebase
+firebase-debug.log*
+firestore-debug.log*
+storage-debug.log*
+/functions/.env.local
 npm-debug.log
 yarn-error.log
 

@@ -9,7 +9,7 @@
     align-items: center;
     justify-content: center;
 
-    background: 
+    background:
         linear-gradient(
             rgba(0,0,0,0.45),
             rgba(0,0,0,0.45)
@@ -21,8 +21,12 @@
     background-repeat: no-repeat;
     background-attachment: scroll;
 
+    will-change: opacity;
+
     color: white;
+
 }
+
 
 
 .hero-content {
@@ -38,77 +42,130 @@
     align-items: center;
     justify-content: center;
 
+    animation: heroFade 1.2s ease forwards;
+
+
 
     h1 {
-    font-size: 5rem;
+
+        font-size: 5rem;
+
     }
+
 
 
     h2 {
+
         font-size: 2rem;
         font-weight: 300;
+
     }
+
 
 
     p {
+
         font-size: 1.2rem;
+
         margin: 2rem 0;
+
         max-width: 600px;
-    }
-
-
-    button {
-
-        padding: 12px 35px;
-        border: none;
-        cursor: pointer;
 
     }
+
 
 }
+
+
 
 @media (max-width:768px){
 
 
-    .hero{
+    .hero {
 
         padding: 0 25px;
 
     }
 
 
-    .hero-content{
+
+    .hero-content {
 
 
-        h1{
+        h1 {
 
-            font-size:3rem;
-
-        }
-
-
-        h2{
-
-            font-size:1.4rem;
+            font-size: 3rem;
 
         }
 
 
-        p{
 
-            font-size:1rem;
+        h2 {
 
-            line-height:1.6;
+            font-size: 1.4rem;
+
+        }
+
+
+
+        p {
+
+            font-size: 1rem;
+
+            line-height: 1.6;
 
         }
 
 
-        button{
 
-            padding:12px 30px;
+        .hero-button {
+
+            padding: 12px 30px;
 
         }
+
 
     }
+
+
+}
+
+
+
+@keyframes heroFade {
+
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+
+    .hero-content {
+
+        animation: none;
+
+    }
+
 
 }

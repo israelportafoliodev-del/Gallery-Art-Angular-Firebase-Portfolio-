@@ -1,13 +1,14 @@
 import { ArtworkCategory } from './artwork-category.type';
 import { ArtworkDimensions } from './artwork-dimensions.model';
+import { ArtworkImages } from './artwork-images.model';
 import { ArtworkStatus } from './artwork-status.type';
+
+
 export interface Artwork {
 
   id: string;
 
   title: string;
-
-  slug: string;
 
   description: string;
 
@@ -19,17 +20,16 @@ export interface Artwork {
 
   dimensions: ArtworkDimensions;
 
-  images: {
-    thumbnail: string;
-    full: string;
-  };
+  images: ArtworkImages;
 
   featured: boolean;
 
   status: ArtworkStatus;
 
-createdAt: Date;
+  deletionPending?: boolean;
 
-updatedAt: Date;
+  createdAt?: Date;
+
+  updatedAt?: Date;
 
 }

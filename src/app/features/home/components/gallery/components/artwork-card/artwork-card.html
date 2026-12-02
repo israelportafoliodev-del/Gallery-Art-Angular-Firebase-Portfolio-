@@ -1,21 +1,52 @@
-<article 
+<article
+
   class="artwork-card"
-  (click)="openArtwork()">
+
+  tabindex="0"
+
+  role="button"
+
+  [attr.aria-label]="'Abrir obra: ' + artwork().title"
+
+  (click)="openArtwork()"
+
+  (keydown)="onKeyDown($event)"
+
+>
 
 
   <img
-    [src]="artwork().images.thumbnail"
+
+    [appPublicArtworkImage]="artwork().images?.thumbnail"
+
     [alt]="artwork().title"
+
+    loading="lazy"
+
+    decoding="async"
+
+    width="400"
+
+    height="400"
+
+    (error)="onImageError($event)"
+
   >
+
+
+
 
 
   <div class="overlay">
 
+
     <div class="info">
+
 
       <h3>
         {{ artwork().title }}
       </h3>
+
 
 
       <p>
@@ -23,12 +54,26 @@
       </p>
 
 
+
       <span>
         {{ artwork().year }}
       </span>
 
 
+
+      <button
+        type="button"
+        class="view-button"
+        aria-label="Ver detalle de la obra"
+        (click)="openArtwork()">
+
+        Ver obra
+
+      </button>
+
+
     </div>
+
 
   </div>
 

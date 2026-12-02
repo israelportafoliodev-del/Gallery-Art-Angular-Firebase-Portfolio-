@@ -1,67 +1,161 @@
-*{
-    margin:0;
-    padding:0;
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 90px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
     box-sizing:border-box;
-}
 
-.navbar{
+    padding: 0 8%;
 
-    width:100%;
-    height:80px;
 
-    display:flex;
+    background: #111;
 
-    justify-content:space-between;
+    color: white;
 
-    align-items:center;
+    z-index: 1000;
 
-    padding:0 60px;
+    .navbar {
 
-    background:#111;
+    position: fixed;
 
-    color:white;
+    top: 0;
+    left: 0;
 
-}
+    width: 100%;
 
-.logo{
+    height: 90px;
 
-    font-size:1.8rem;
+    display: flex;
 
-    font-weight:700;
+    justify-content: space-between;
 
-    letter-spacing:2px;
+    align-items: center;
 
-}
+    box-sizing: border-box;
 
-nav ul{
+    padding: 0 8%;
 
-    display:flex;
 
-    gap:35px;
+    background: #111;
 
-    list-style:none;
+    color: white;
 
-}
+    z-index: 1000;
 
-nav a{
 
-    color:white;
+    will-change: background, backdrop-filter;
 
-    text-decoration:none;
 
-    font-size:16px;
-
-    transition:.3s;
+    transition:
+        background .4s ease,
+        backdrop-filter .4s ease;
 
 }
 
-nav a:hover{
 
-    color:#C8A96A;
+    transition:
+        background .4s ease,
+        backdrop-filter .4s ease;
 
 }
 
-.menu-toggle {
+
+
+.logo {
+
+    font-size: 1.8rem;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+}
+
+
+
+nav ul {
+
+    display: flex;
+
+    gap: 40px;
+
+    list-style: none;
+
+}
+
+
+
+nav a {
+
+    position: relative;
+
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 1rem;
+
+
+    transition: color .3s ease;
+
+}
+
+
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+
+    left: 0;
+
+    bottom: -8px;
+
+
+    width: 0;
+
+    height: 2px;
+
+
+    background: #C8A96A;
+
+
+    transition: width .3s ease;
+
+}
+
+
+
+nav a:hover {
+
+    color: #C8A96A;
+
+}
+
+
+
+nav a:hover::after {
+
+    width: 100%;
+
+}
+
+.menu-button {
 
     display:none;
 
@@ -79,7 +173,7 @@ nav a:hover{
 
 
 
-@media (max-width:768px){
+@media(max-width:768px){
 
 
     .navbar{
@@ -89,7 +183,7 @@ nav a:hover{
     }
 
 
-    .menu-toggle{
+    .menu-button{
 
         display:block;
 
@@ -99,13 +193,15 @@ nav a:hover{
 
     nav{
 
+
         position:absolute;
 
-        top:80px;
+        top:90px;
 
         left:0;
 
         width:100%;
+
 
         background:#111;
 
@@ -137,7 +233,6 @@ nav a:hover{
         gap:25px;
 
     }
-
 
 
 }

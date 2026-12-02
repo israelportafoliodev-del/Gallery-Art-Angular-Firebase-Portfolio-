@@ -1,0 +1,194 @@
+.admin-container {
+  min-height: 100dvh;
+  background: #080808;
+}
+
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 260px;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 40px 25px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    180deg,
+    #111,
+    #080808
+  );
+
+  color: white;
+
+  z-index: 1000;
+}
+
+
+/* Marca */
+
+.sidebar h1 {
+  margin: 0;
+
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+
+/* Subtítulo */
+
+.sidebar p {
+  margin: 10px 0 40px;
+
+  color: #888;
+}
+
+
+/* Navegación */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+
+.sidebar nav a {
+  padding: 14px 18px;
+
+  border-radius: 12px;
+
+  color: white;
+  text-decoration: none;
+
+  transition:
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease;
+}
+
+
+.sidebar nav a:hover {
+  background: #1f1f1f;
+
+  color: #C8A96A;
+
+  transform: translateX(3px);
+}
+
+
+/* Estado activo */
+
+.sidebar nav a.active {
+  background: #C8A96A;
+
+  color: #111;
+
+  box-shadow:
+    0 8px 20px rgba(200, 169, 106, .25);
+}
+
+
+/* ================================
+   FOOTER / LOGOUT
+================================ */
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+
+.logout-button {
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px solid white;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: white;
+
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    border-color .3s ease,
+    color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+
+.logout-button:hover {
+  border-color: #C8A96A;
+
+  color: #C8A96A;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(200, 169, 106, .25);
+}
+
+
+/* ================================
+   CONTENIDO
+================================ */
+
+.content {
+  margin-left: 260px;
+
+  min-height: 100dvh;
+
+  padding: 40px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #080808,
+    #181818
+  );
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    padding: 25px;
+  }
+
+
+  .content {
+    margin-left: 0;
+
+    padding: 25px;
+  }
+
+}

@@ -1,0 +1,162 @@
+.notification {
+
+
+  position:fixed;
+
+
+  top:35px;
+
+
+  right:35px;
+
+
+  display:flex;
+
+
+  align-items:center;
+
+
+  gap:15px;
+
+
+  padding:18px 28px;
+
+
+  min-width:320px;
+
+
+  background:
+
+    rgba(17,17,17,.95);
+
+
+  color:white;
+
+
+  border-radius:18px;
+
+
+  border:
+
+    1px solid #C8A96A;
+
+
+  box-shadow:
+
+    0 20px 50px rgba(0,0,0,.5);
+
+
+  backdrop-filter:blur(10px);
+
+
+  font-weight:600;
+
+
+  animation:
+
+    slideIn .35s ease;
+
+
+  z-index:9999;
+
+  pointer-events: none;
+
+
+
+  .icon {
+
+
+    width:32px;
+
+
+    height:32px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    background:#C8A96A;
+
+
+    color:#111;
+
+
+    font-weight:bold;
+
+
+  }
+
+
+
+
+  &.error {
+
+
+    border-color:#8b0000;
+
+
+
+    .icon {
+
+
+      background:#8b0000;
+
+      color:white;
+
+    }
+
+
+  }
+
+
+}
+
+
+
+@keyframes slideIn {
+
+
+from {
+
+  opacity:0;
+
+  transform:translateX(80px);
+
+}
+
+
+to {
+
+  opacity:1;
+
+  transform:translateX(0);
+
+}
+
+
+}
+
+@media(max-width:480px){
+
+  .notification{
+
+    right:15px;
+
+    left:15px;
+
+    min-width:auto;
+
+    padding:16px 20px;
+
+  }
+
+}
