@@ -1,5 +1,7 @@
 # Gallery Art
 
+Gallery Art is an Angular and Firebase project with a public artwork gallery and a private admin dashboard. Visitors can browse available and sold pieces, while authorized admins manage artwork listings. The dashboard uses two-factor authentication, and artwork images are served based on visibility.
+
 El portafolio público y el panel de administración son dos aplicaciones Angular independientes que usan el mismo backend de Firebase.
 
 ## Galería pública
